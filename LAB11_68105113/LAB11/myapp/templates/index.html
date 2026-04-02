@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}หน้าแรกของเว็บไซต์{% endblock %}
+
+{% block content %}
+<h2 style="color: blueviolet;" class="text-center">ยินดีต้อนรับเข้าสู่ประชากร</h2>
+
+<div class="table-responsive mt-4">
+    <table class="table table-hover">
+        <thead class="table-light">
+            <tr>
+                <th>รหัสประชากร</th>
+                <th>ชื่อประชากร</th>
+                <th>อายุ</th>
+                <th>วันที่เพิ่มข้อมูล</th>
+                <th>แก้ไข</th>
+                <th>ลบ</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for person in all_person %}
+            <tr>
+                <td>{{ person.id }}</td>
+                <td>{{ person.name }}</td>
+                <td>{{ person.age }}</td>
+                <td>{{ person.date }}</td>
+                <td><a href="{% url 'edit_person' person.id %}" class="btn btn-warning">แก้ไข</a></td>
+                <td><a href="{% url 'delete_person' person.id %}" class="btn btn-danger text-white" onclick="return confirm('ยืนยันการลบข้อมูลประชากรนี้ใช่หรือไม่?');">ลบ</a></td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center">ยังไม่มีข้อมูลประชากร</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
